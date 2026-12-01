@@ -70,22 +70,6 @@ export const experiences = [
     tags: ['Spring Boot', 'Microservices', 'Kubernetes', 'NFC', 'JWS', 'Payments'],
   },
   {
-    id: 'bytexl',
-    company: 'Bytexl',
-    domain: 'bytexl.com',
-    role: 'Full Stack Developer (Backend)',
-    period: 'Nov 2022 – Jan 2023',
-    location: 'Hyderabad, India',
-    color: '#00C896',
-    initials: 'BX',
-    teaser: 'Delivered REST APIs, OTP verification and bulk data ingestion for an EdTech platform.',
-    highlights: [
-      '**Backend APIs:** REST APIs in Spring Boot with optimised queries and efficient data processing.',
-      '**OTP & bulk processing:** OTP verification with Azure Communication Services and CSV bulk upload with validation and batch processing.',
-    ],
-    tags: ['Spring Boot', 'Azure', 'REST APIs'],
-  },
-  {
     id: 'ford',
     company: 'Ford Smart Mobility',
     domain: 'ford.com',

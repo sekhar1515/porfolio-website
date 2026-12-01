@@ -4,7 +4,7 @@ import { CountUp, Reveal } from '../lib/ui';
 
 const stats = [
   { to: 5, suffix: '+', label: 'Years building backends' },
-  { to: 6, suffix: '', label: 'Companies shipped at' },
+  { to: 5, suffix: '', label: 'Companies shipped at' },
   { to: 80, suffix: '%', label: 'Faster deployments delivered' },
   { to: 157, suffix: '', label: 'Tests guarding Arth' },
 ];

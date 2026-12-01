@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Inbox, Sparkles, TrendingUp, PieChart, Repeat, MessageSquare, FileText } from 'lucide-react';
-import { arth, otherProjects } from '../data/projects';
+import { ArrowUpRight, ExternalLink, Inbox, Sparkles, TrendingUp, PieChart, Repeat, MessageSquare, FileText } from 'lucide-react';
+import { arth } from '../data/projects';
 import ArthMock from './ArthMock';
 import { CountUp, Magnetic, Reveal, SectionHeading, ease, spotlightHandlers } from '../lib/ui';
 
@@ -19,9 +19,9 @@ export default function Projects() {
         <SectionHeading
           index="02"
           eyebrow="Projects"
-          title="Things I build"
-          accent="for myself."
-          sub="Side projects where I get to own every decision — schema to pixels."
+          title="What I’m"
+          accent="building."
+          sub="My side project, where I own every decision — schema to pixels. Click through and try it."
         />
 
         {/* ── Arth featured ── */}
@@ -46,10 +46,13 @@ export default function Projects() {
                 <span className="chip">Open source</span>
               </Reveal>
               <Reveal delay={0.05}>
-                <h3 className="font-display font-bold text-6xl md:text-7xl tracking-[-0.04em] flex items-baseline gap-4">
-                  {arth.name}
-                  <span className="font-deva font-normal text-4xl md:text-5xl text-gradient">{arth.devanagari}</span>
-                </h3>
+                <a href={arth.live} target="_blank" rel="noreferrer" className="group inline-block">
+                  <h3 className="font-display font-bold text-6xl md:text-7xl tracking-[-0.04em] flex items-baseline gap-4">
+                    {arth.name}
+                    <span className="font-deva font-normal text-4xl md:text-5xl text-gradient">{arth.devanagari}</span>
+                    <ArrowUpRight size={34} className="self-center text-muted group-hover:text-saffron group-hover:rotate-45 transition duration-500" />
+                  </h3>
+                </a>
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-4 font-serif italic text-2xl md:text-3xl text-ink/90 leading-snug">{arth.tagline}</p>
@@ -73,13 +76,23 @@ export default function Projects() {
               <Reveal delay={0.3} className="mt-8 flex flex-wrap gap-3">
                 <Magnetic>
                   <a
-                    href={arth.repo}
+                    href={arth.live}
                     target="_blank"
                     rel="noreferrer"
                     className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-saffron to-ember text-night font-semibold px-6 py-3.5"
                   >
-                    <Github size={18} /> View on GitHub
+                    <ExternalLink size={18} /> Open Arth
                     <ArrowUpRight size={16} className="group-hover:rotate-45 transition-transform" />
+                  </a>
+                </Magnetic>
+                <Magnetic>
+                  <a
+                    href={arth.repo}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3.5 hover:bg-white/5 transition"
+                  >
+                    <Github size={18} /> GitHub
                   </a>
                 </Magnetic>
                 <Magnetic>
@@ -95,7 +108,12 @@ export default function Projects() {
               </Reveal>
             </div>
 
-            <ArthMock />
+            <a href={arth.live} target="_blank" rel="noreferrer" aria-label="Open the Arth app" className="group relative block">
+              <ArthMock />
+              <span className="absolute left-1/2 -bottom-5 -translate-x-1/2 inline-flex items-center gap-2 rounded-full bg-ink text-night text-sm font-semibold px-4 py-2 shadow-2xl opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition duration-500">
+                Try the live app <ArrowUpRight size={14} />
+              </span>
+            </a>
           </div>
 
           {/* Features */}
@@ -131,43 +149,6 @@ export default function Projects() {
           </Reveal>
         </div>
 
-        {/* ── Others ── */}
-        <div className="mt-6 grid md:grid-cols-2 gap-6">
-          {otherProjects.map((p, i) => (
-            <motion.a
-              key={p.name}
-              href={p.href}
-              target="_blank"
-              rel="noreferrer"
-              {...spotlightHandlers()}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.8, delay: i * 0.1, ease }}
-              whileHover={{ y: -6 }}
-              className="spotlight group relative rounded-[1.8rem] border border-white/10 bg-white/[0.025] p-8 overflow-hidden"
-            >
-              <div
-                className="absolute -top-24 -right-24 w-64 h-64 rounded-full blur-[80px] opacity-30 group-hover:opacity-60 transition-opacity duration-700"
-                style={{ background: p.accent }}
-              />
-              <div className="relative flex items-start justify-between gap-4">
-                <h3 className="font-display text-3xl font-semibold tracking-tight">{p.name}</h3>
-                <span className="grid place-items-center w-11 h-11 rounded-full border border-white/15 group-hover:bg-ink group-hover:text-night transition-colors duration-500">
-                  <ArrowUpRight size={18} className="group-hover:rotate-45 transition-transform duration-500" />
-                </span>
-              </div>
-              <p className="relative mt-4 text-muted leading-relaxed max-w-md">{p.text}</p>
-              <div className="relative mt-6 flex flex-wrap gap-2">
-                {p.tags.map((t) => (
-                  <span key={t} className="chip">
-                    {t}
-                  </span>
-                ))}
-              </div>
-            </motion.a>
-          ))}
-        </div>
       </div>
     </section>
   );

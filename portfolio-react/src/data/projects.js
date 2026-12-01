@@ -4,6 +4,7 @@ export const arth = {
   tagline: 'Personal finance, built for how India actually pays.',
   description:
     'Arth collects transactions from bank SMS / e-mail alerts and statements, asks you what each payment was for, learns from your answers, and shows where your money goes — alongside a live net worth across mutual funds, stocks, EPF/PPF/NPS, gold and more.',
+  live: 'https://arth-five-amber.vercel.app',
   repo: 'https://github.com/sekhar1515/arth',
   architecture: 'https://github.com/sekhar1515/arth/blob/main/ARCHITECTURE.md',
   features: [
@@ -21,20 +22,3 @@ export const arth = {
   ],
   stack: ['Java 21', 'Spring Boot 3.5', 'Spring Security', 'PostgreSQL', 'Flyway', 'Next.js 15', 'React 19', 'TypeScript', 'Tailwind', 'Docker', 'Testcontainers'],
 };
-
-export const otherProjects = [
-  {
-    name: 'High Level Design',
-    text: 'My running notes on system design — computer architecture fundamentals, application architecture and observability.',
-    tags: ['System Design', 'Architecture', 'Observability'],
-    href: 'https://github.com/sekhar1515/HighLevelDesign',
-    accent: '#8B5CF6',
-  },
-  {
-    name: 'This portfolio',
-    text: 'Designed and built from scratch — velocity marquees, scroll-drawn timelines and a live-animated Arth preview.',
-    tags: ['React 19', 'Vite', 'Tailwind', 'Framer Motion'],
-    href: 'https://github.com/sekhar1515/porfolio-website',
-    accent: '#2DD4BF',
-  },
-];

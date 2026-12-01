@@ -8,7 +8,7 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "sync-logos": "node scripts/sync-logos.js"
+    "import-logos": "node scripts/import-logos.mjs"
   },
   "dependencies": {
     "framer-motion": "^12.38.0",

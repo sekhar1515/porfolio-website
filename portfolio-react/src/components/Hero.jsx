@@ -11,12 +11,6 @@ const socials = [
   { label: 'LeetCode', href: 'https://leetcode.com/u/sekharreddy1515' },
 ];
 
-const chips = [
-  { t: 'Java 21', c: 'top-[6%] -left-[18%]', d: 0 },
-  { t: 'Spring Boot', c: 'top-[38%] -right-[22%]', d: 0.8 },
-  { t: 'Kafka', c: 'bottom-[18%] -left-[14%]', d: 1.6 },
-  { t: 'Kubernetes', c: '-bottom-[4%] right-[4%]', d: 2.4 },
-];
 
 function Letters({ text, ready, delay = 0, className = '' }) {
   return (
@@ -120,7 +114,7 @@ export default function Hero({ ready }) {
           <motion.p {...show(1.05)} className="mt-5 max-w-xl text-muted leading-relaxed">
             5+ years designing high-performance backend systems with Java, Spring Boot, Kafka and microservices —
             from PCI-compliant card tokenization to production debugging at retail scale. On weekends I’m building{' '}
-            <a href="#projects" className="text-ink underline decoration-saffron/60 underline-offset-4 hover:decoration-saffron">Arth</a>, a
+            <a href="https://arth-five-amber.vercel.app" target="_blank" rel="noreferrer" className="text-ink underline decoration-saffron/60 underline-offset-4 hover:decoration-saffron">Arth</a>, a
             personal finance app for India.
           </motion.p>
 
@@ -185,20 +179,6 @@ export default function Hero({ ready }) {
               </div>
             </div>
 
-            {chips.map(({ t, c, d }) => (
-              <motion.span
-                key={t}
-                initial={{ opacity: 0, scale: 0.5 }}
-                animate={ready ? { opacity: 1, scale: 1 } : {}}
-                transition={{ delay: 1.3 + d * 0.15, type: 'spring', stiffness: 220, damping: 14 }}
-                className={`absolute ${c} hidden sm:block`}
-              >
-                <span className="float chip glass !bg-night/60 !text-ink !text-[13px] !px-3.5 !py-1.5 shadow-xl" style={{ animationDelay: `${d}s` }}>
-                  <span className="mr-2 inline-block w-1.5 h-1.5 rounded-full bg-saffron" />
-                  {t}
-                </span>
-              </motion.span>
-            ))}
 
             <motion.div
               initial={{ opacity: 0, x: -20 }}
