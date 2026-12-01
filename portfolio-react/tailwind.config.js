@@ -1,40 +1,27 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ['./index.html', './src/**/*.{js,jsx,ts,tsx}'],
+  content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
       fontFamily: {
-        sans: ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'Inter', 'system-ui', 'sans-serif'],
-        mono: ['SF Mono', 'Fira Code', 'monospace'],
+        display: ['"Bricolage Grotesque"', 'Inter', 'system-ui', 'sans-serif'],
+        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+        deva: ['"Tiro Devanagari Hindi"', 'serif'],
       },
       colors: {
-        apple: {
-          blue:    '#0071e3',
-          gray:    '#1d1d1f',
-          silver:  '#86868b',
-          light:   '#f5f5f7',
-          white:   '#ffffff',
-        },
-      },
-      animation: {
-        'marquee':         'marquee 30s linear infinite',
-        'marquee-reverse': 'marquee-reverse 30s linear infinite',
-      },
-      keyframes: {
-        marquee: {
-          '0%':   { transform: 'translateX(0%)' },
-          '100%': { transform: 'translateX(-50%)' },
-        },
-        'marquee-reverse': {
-          '0%':   { transform: 'translateX(-50%)' },
-          '100%': { transform: 'translateX(0%)' },
-        },
-      },
-      backdropBlur: { xs: '2px' },
-      transitionTimingFunction: {
-        'apple': 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+        ink: '#F4F1EA',
+        muted: '#8E8C96',
+        dim: '#56545E',
+        night: '#07070B',
+        panel: '#0E0E14',
+        saffron: '#FF9F1C',
+        ember: '#FF6B2C',
+        violet: '#8B5CF6',
+        mint: '#2DD4BF',
       },
     },
   },
   plugins: [],
-}
+};

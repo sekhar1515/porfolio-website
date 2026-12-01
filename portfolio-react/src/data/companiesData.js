@@ -1,5 +1,14 @@
 export const companies = [
   {
+    id: 'amazon',
+    name: 'Amazon',
+    domain: 'amazon.com',
+    subtitle: 'SDE II',
+    color: '#FF9900',
+    bgColor: 'rgba(255,153,0,0.12)',
+    initials: 'AMZ',
+  },
+  {
     id: 'tesco',
     name: 'Tesco',
     domain: 'tesco.com',

@@ -30,7 +30,7 @@ export default function CompanyLogo({
   const radius = Math.round(size * 0.22);
 
   // Calculate which sources to try (in order)
-  const manifestPath = logoManifest[id] ?? null;
+  const manifestPath = logoManifest[id] ? `${import.meta.env.BASE_URL}${logoManifest[id].replace(/^\//, '')}` : null;
   const clearbitUrl  = domain ? `https://logo.clearbit.com/${domain}?size=${Math.min(size * 2, 256)}` : null;
 
   // srcList: ordered list of image URLs to try

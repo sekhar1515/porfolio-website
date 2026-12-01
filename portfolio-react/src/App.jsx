@@ -1,47 +1,35 @@
-import { LazyMotion, domAnimation } from 'framer-motion';
+import { useState } from 'react';
+import { MotionConfig } from 'framer-motion';
+import Loader from './components/Loader';
+import Background from './components/Background';
+import Cursor from './components/Cursor';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import TechStrip from './components/TechStrip';
 import Experience from './components/Experience';
+import Projects from './components/Projects';
 import Skills from './components/Skills';
 import Companies from './components/Companies';
 import Contact from './components/Contact';
-import ScrollProgress from './components/ScrollProgress';
-import PageLoader from './components/PageLoader';
-import DarkSkyCanvas from './components/DarkSkyCanvas';
 
 export default function App() {
+  const [ready, setReady] = useState(false);
+
   return (
-    <LazyMotion features={domAnimation}>
-      {/* Cinematic page loading spinner — fades out after ~1.2s */}
-      <PageLoader duration={1200} />
-
-      {/* Fixed dark sky background — behind everything */}
-      <DarkSkyCanvas />
-
-      <div className="relative z-10 min-h-screen text-white antialiased" style={{ background: 'transparent', overflowX: 'hidden' }}>
-        {/* Scroll progress bar — fixed, z-200, always on top */}
-        <ScrollProgress />
-
-        <Navbar />
-
-        <main>
-          <Hero />
-
-          {/* Subtle section divider */}
-          <div className="section-glow-divider" />
-
-          <Experience />
-          <div className="section-glow-divider" />
-
-          <Skills />
-          <div className="section-glow-divider" />
-
-          <Companies />
-          <div className="section-glow-divider" />
-
-          <Contact />
-        </main>
-      </div>
-    </LazyMotion>
+    <MotionConfig reducedMotion="user">
+      <Loader onDone={() => setReady(true)} />
+      <Background />
+      <Cursor />
+      <Navbar ready={ready} />
+      <main className="relative">
+        <Hero ready={ready} />
+        <TechStrip />
+        <Experience />
+        <Projects />
+        <Skills />
+        <Companies />
+        <Contact />
+      </main>
+    </MotionConfig>
   );
 }

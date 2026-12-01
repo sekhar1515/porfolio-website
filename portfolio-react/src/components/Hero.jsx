@@ -1,27 +1,35 @@
-import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
-import { useRef, useEffect, useState } from 'react';
-import {
-  staggerContainer,
-  staggerItem,
-  heroWord,
-  heroSubtle,
-  scaleIn,
-  fadeIn,
-} from '../lib/motionVariants';
+import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, useScroll, useSpring, useTransform } from 'framer-motion';
+import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
+import { Magnetic, ease } from '../lib/ui';
 
-/** Split a string into animated word spans */
-function AnimatedWords({ text, className, variants = heroWord }) {
+const roles = ['scalable backends.', 'payment platforms.', 'distributed systems.', 'Arth — money, for India.'];
+
+const socials = [
+  { label: 'LinkedIn', href: 'https://linkedin.com/in/sekharreddy8' },
+  { label: 'GitHub', href: 'https://github.com/sekhar1515' },
+  { label: 'LeetCode', href: 'https://leetcode.com/u/sekharreddy1515' },
+];
+
+const chips = [
+  { t: 'Java 21', c: 'top-[6%] -left-[18%]', d: 0 },
+  { t: 'Spring Boot', c: 'top-[38%] -right-[22%]', d: 0.8 },
+  { t: 'Kafka', c: 'bottom-[18%] -left-[14%]', d: 1.6 },
+  { t: 'Kubernetes', c: '-bottom-[4%] right-[4%]', d: 2.4 },
+];
+
+function Letters({ text, ready, delay = 0, className = '' }) {
   return (
-    <span className={className} aria-label={text}>
-      {text.split(' ').map((word, i) => (
-        <span key={i} className="inline-block overflow-hidden align-bottom">
+    <span className={`block ${className}`} aria-label={text}>
+      {[...text].map((ch, i) => (
+        <span key={i} aria-hidden className="inline-block overflow-hidden align-bottom pb-[0.06em] -mb-[0.06em]">
           <motion.span
-            variants={variants}
             className="inline-block"
-            style={{ willChange: 'transform, opacity' }}
+            initial={{ y: '115%', rotate: 10 }}
+            animate={ready ? { y: '0%', rotate: 0 } : {}}
+            transition={{ duration: 1.1, delay: delay + i * 0.05, ease }}
           >
-            {word}
-            {i < text.split(' ').length - 1 && '\u00A0'}
+            {ch}
           </motion.span>
         </span>
       ))}
@@ -29,285 +37,199 @@ function AnimatedWords({ text, className, variants = heroWord }) {
   );
 }
 
-export default function Hero() {
+function RotatingRole() {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setI((v) => (v + 1) % roles.length), 2600);
+    return () => clearInterval(t);
+  }, []);
+  return (
+    <span className="relative inline-flex overflow-hidden align-bottom h-[1.3em] leading-[1.3em]">
+      <AnimatePresence mode="popLayout" initial={false}>
+        <motion.span
+          key={i}
+          initial={{ y: '100%', opacity: 0, filter: 'blur(6px)' }}
+          animate={{ y: '0%', opacity: 1, filter: 'blur(0px)' }}
+          exit={{ y: '-100%', opacity: 0, filter: 'blur(6px)' }}
+          transition={{ duration: 0.6, ease }}
+          className="font-serif italic text-gradient whitespace-nowrap pr-1"
+        >
+          {roles[i]}
+        </motion.span>
+      </AnimatePresence>
+    </span>
+  );
+}
+
+export default function Hero({ ready }) {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
+  const yText = useTransform(scrollYProgress, [0, 1], [0, 180]);
+  const yImg = useTransform(scrollYProgress, [0, 1], [0, -80]);
+  const fade = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
+  const scale = useSpring(useTransform(scrollYProgress, [0, 1], [1, 0.9]), { stiffness: 100, damping: 20 });
 
-  /* ── Parallax transforms (desktop only — mobile scroll is jerky with these) ── */
-  const bgY      = useTransform(scrollYProgress, [0, 1], ['0%', '30%']);
-  const fadeOp   = useTransform(scrollYProgress, [0, 0.55], [1, 0]);
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const rx = useSpring(tilt.y * -12, { stiffness: 150, damping: 20 });
+  const ry = useSpring(tilt.x * 12, { stiffness: 150, damping: 20 });
 
-  /* ── Scroll cue fades as you start scrolling ── */
-  const scrollCueOp = useTransform(scrollYProgress, [0, 0.12], [1, 0]);
-
-  /* ── Mouse parallax tilt on profile card — desktop-only ── */
-  const [isTouchDevice, setIsTouchDevice] = useState(false);
-  const [mouse, setMouse] = useState({ x: 0, y: 0 });
-  const rotateX = useSpring(mouse.y * -10, { stiffness: 180, damping: 28 });
-  const rotateY = useSpring(mouse.x * 10,  { stiffness: 180, damping: 28 });
-
-  useEffect(() => {
-    // Detect touch devices — skip mouse-tilt on them
-    setIsTouchDevice('ontouchstart' in window || navigator.maxTouchPoints > 0);
-
-    const handleMouseMove = (e) => {
-      const cx = window.innerWidth  / 2;
-      const cy = window.innerHeight / 2;
-      setMouse({
-        x: (e.clientX - cx) / cx,
-        y: (e.clientY - cy) / cy,
-      });
-    };
-    window.addEventListener('mousemove', handleMouseMove, { passive: true });
-    return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, []);
+  const show = (d) => ({
+    initial: { opacity: 0, y: 24, filter: 'blur(8px)' },
+    animate: ready ? { opacity: 1, y: 0, filter: 'blur(0px)' } : {},
+    transition: { duration: 0.9, delay: d, ease },
+  });
 
   return (
-    <section
-      id="about"
-      ref={ref}
-      className="relative min-h-[100svh] flex flex-col items-center justify-center overflow-hidden px-4 sm:px-6 pt-20 pb-16"
-      style={{ background: 'transparent' }}
-    >
-      {/* ── Parallax depth layer ── */}
-      <motion.div style={{ y: bgY, opacity: fadeOp }} className="absolute inset-0 pointer-events-none">
-        <div
-          className="absolute inset-0"
-          style={{
-            background: 'radial-gradient(ellipse 70% 60% at 50% 40%, rgba(255,255,255,0.015) 0%, transparent 70%)',
-          }}
-        />
-        <div
-          className="absolute bottom-0 left-0 right-0 h-32 sm:h-64"
-          style={{
-            background: 'linear-gradient(to bottom, transparent, rgba(0,0,0,0.35))',
-          }}
-        />
-      </motion.div>
-
-      {/* ── Main content ── */}
-      <motion.div
-        variants={staggerContainer(0.11, 0.1)}
-        initial="hidden"
-        animate="show"
-        className="relative z-10 w-full max-w-5xl"
-      >
-        {/*
-          Mobile: stacked (image on top, text below)
-          Desktop: side-by-side (text left, image right)
-          gap-8 on mobile is tighter than gap-12/16 on desktop
-        */}
-        <div className="flex flex-col-reverse md:flex-row items-center justify-between gap-8 md:gap-12 lg:gap-16">
-
-          {/* LEFT — text content */}
-          <motion.div className="flex-1 flex flex-col items-center md:items-start text-center md:text-left w-full min-w-0">
-
-            {/* Status pill */}
-            <motion.div variants={scaleIn} className="mb-5 md:mb-6">
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/10 bg-white/[0.04] text-[#86868b] text-xs tracking-widest uppercase font-medium">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#00C896] animate-pulse" />
-                Available for opportunities
-              </span>
-            </motion.div>
-
-            {/* Name — cinematic reveal */}
-            <motion.h1
-              variants={staggerContainer(0.18, 0)}
-              initial="hidden"
-              animate="show"
-              className="text-[clamp(2.8rem,10vw,6rem)] font-semibold tracking-tight text-white leading-[0.95] mb-4 md:mb-5"
+    <section id="home" ref={ref} className="relative min-h-[100svh] flex items-center pt-28 pb-20 px-5 sm:px-8">
+      <div className="max-w-7xl mx-auto w-full grid lg:grid-cols-[1.25fr_0.75fr] gap-14 lg:gap-10 items-center">
+        <motion.div style={{ y: yText, opacity: fade }} className="order-2 lg:order-1">
+          <motion.div {...show(0.1)} className="mb-7">
+            <a
+              href="#experience"
+              className="group inline-flex items-center gap-3 rounded-full glass pl-2 pr-4 py-1.5 text-sm hover:border-saffron/40 transition"
             >
-              <AnimatedWords text="Sekhar" className="block" />
-              <span className="block overflow-hidden">
-                <motion.span
-                  variants={heroWord}
-                  className="inline-block"
-                  style={{
-                    background: 'linear-gradient(135deg,#ffffff 0%,#86868b 100%)',
-                    WebkitBackgroundClip: 'text',
-                    WebkitTextFillColor: 'transparent',
-                    backgroundClip: 'text',
-                    willChange: 'transform, opacity',
-                  }}
-                >
-                  Reddy
-                </motion.span>
+              <span className="relative flex h-6 items-center gap-1.5 rounded-full bg-saffron/15 px-2.5 text-[11px] font-mono uppercase tracking-wider text-saffron">
+                <span className="relative flex w-1.5 h-1.5">
+                  <span className="absolute inset-0 rounded-full bg-saffron ping-soft" />
+                  <span className="relative w-1.5 h-1.5 rounded-full bg-saffron" />
+                </span>
+                New
               </span>
-            </motion.h1>
-
-            {/* Title */}
-            <motion.p variants={heroSubtle} className="text-base md:text-lg lg:text-xl font-light text-[#86868b] mb-3 md:mb-4 tracking-tight">
-              Senior Backend Engineer
-              <span className="text-white/20 mx-2 md:mx-3">·</span>
-              Distributed Systems
-            </motion.p>
-
-            {/* Bio */}
-            <motion.p variants={heroSubtle} className="text-sm md:text-base text-[#a1a1a6] max-w-xl leading-relaxed mb-8 md:mb-10">
-              Senior Backend Developer with 5+ years of experience designing scalable, high-performance backend systems using Java, Spring Boot, REST APIs, Kafka, microservices, and event-driven architectures. Strong in distributed system design, asynchronous messaging, performance optimization, and debugging complex production issues. Experienced in building resilient, AI-enhanced backend solutions.
-            </motion.p>
-
-            {/* CTAs — full-width on mobile, auto on sm+ */}
-            <motion.div variants={staggerItem} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-8 md:mb-10 w-full sm:w-auto">
-              <motion.a
-                href="#experience"
-                onClick={(e) => { e.preventDefault(); document.getElementById('experience')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}
-                className="inline-flex items-center justify-center gap-2 bg-white text-black font-medium text-sm px-6 py-3.5 rounded-full min-h-[48px]"
-                whileHover={{ scale: 1.04, boxShadow: '0 0 32px rgba(255,255,255,0.15)' }}
-                whileTap={{ scale: 0.97 }}
-                transition={{ duration: 0.22 }}
-              >
-                View Experience
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
-              </motion.a>
-              <motion.a
-                href="#contact"
-                onClick={(e) => { e.preventDefault(); document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}
-                className="inline-flex items-center justify-center gap-2 border border-white/20 text-white/80 font-medium text-sm px-6 py-3.5 rounded-full bg-white/[0.03] min-h-[48px] transition-all duration-200"
-                whileHover={{ scale: 1.04 }}
-                whileTap={{ scale: 0.97 }}
-                transition={{ duration: 0.22 }}
-              >
-                Contact Me
-              </motion.a>
-            </motion.div>
-
-            {/* Social quick-links */}
-            <motion.div
-              variants={staggerContainer(0.08, 0)}
-              initial="hidden"
-              animate="show"
-              className="flex items-center justify-center md:justify-start gap-2.5 sm:gap-3 flex-wrap"
-            >
-              {[
-                { label: 'LinkedIn', color: '#0A66C2', href: 'https://linkedin.com/in/sekharreddy8' },
-                { label: 'GitHub',   color: '#ffffff',  href: 'https://github.com/sekhar1515' },
-                { label: 'LeetCode', color: '#FFA116',  href: 'https://leetcode.com/u/sekharreddy1515' },
-              ].map(({ label, color, href }) => (
-                <motion.a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  variants={scaleIn}
-                  whileTap={{ scale: 0.95 }}
-                  className="flex items-center gap-2 px-4 py-2 rounded-full border border-white/20 bg-white/[0.04] text-white/90 text-xs tracking-wider uppercase font-medium min-h-[40px] touch-manipulation"
-                  onMouseEnter={e => {
-                    e.currentTarget.style.borderColor = `${color}60`;
-                    e.currentTarget.style.color = color;
-                    e.currentTarget.style.background = `${color}12`;
-                  }}
-                  onMouseLeave={e => {
-                    e.currentTarget.style.borderColor = 'rgba(255,255,255,0.2)';
-                    e.currentTarget.style.color = 'rgba(255,255,255,0.9)';
-                    e.currentTarget.style.background = 'rgba(255,255,255,0.04)';
-                  }}
-                >
-                  {label}
-                </motion.a>
-              ))}
-            </motion.div>
+              <span className="text-ink/90">Joined <b className="font-semibold">Amazon</b> as SDE II</span>
+              <ArrowUpRight size={14} className="text-muted group-hover:text-saffron group-hover:rotate-45 transition" />
+            </a>
           </motion.div>
 
-          {/* RIGHT — profile image */}
-          <motion.div
-            className="flex-shrink-0 flex items-center justify-center"
-          >
-            <motion.div
-              /* Only apply mouse tilt on non-touch devices */
-              style={!isTouchDevice ? { rotateX, rotateY, transformStyle: 'preserve-3d' } : {}}
-              whileHover={!isTouchDevice ? { scale: 1.03 } : {}}
-              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-              className="relative"
-            >
-              {/* Glow ring */}
-              <motion.div
-                animate={{ opacity: [0.06, 0.13, 0.06] }}
-                transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-                className="absolute inset-0 rounded-2xl md:rounded-3xl blur-2xl"
-                style={{ background: 'radial-gradient(circle, rgba(255,255,255,0.25) 0%, transparent 70%)' }}
+          <h1 className="font-display font-bold tracking-[-0.045em] leading-[0.86] text-[clamp(4rem,14vw,10.5rem)]">
+            <Letters text="Sekhar" ready={ready} delay={0.15} />
+            <span className="flex items-end gap-4">
+              <Letters text="Reddy" ready={ready} delay={0.45} className="text-outline" />
+              <motion.span
+                initial={{ scale: 0, rotate: -90 }}
+                animate={ready ? { scale: 1, rotate: 0 } : {}}
+                transition={{ delay: 1.1, type: 'spring', stiffness: 200, damping: 12 }}
+                className="mb-[0.18em] inline-block w-[0.18em] h-[0.18em] rounded-full bg-gradient-to-br from-saffron to-ember"
               />
+            </span>
+          </h1>
 
-              {/* Image container — fluid size using clamp */}
-              <div
-                className="relative rounded-2xl md:rounded-3xl overflow-hidden"
-                style={{
-                  /* clamp: min 200px, prefer 42vw, max 320px */
-                  width:  'clamp(200px, 42vw, 320px)',
-                  height: 'clamp(200px, 42vw, 320px)',
-                  border: '1px solid rgba(255,255,255,0.12)',
-                  boxShadow: '0 20px 60px rgba(0,0,0,0.6), 0 0 0 0.5px rgba(255,255,255,0.06)',
-                }}
+          <motion.p {...show(0.9)} className="mt-8 font-display text-[clamp(1.35rem,2.6vw,2rem)] tracking-tight text-ink/90 leading-snug">
+            SDE II at Amazon. I build <RotatingRole />
+          </motion.p>
+
+          <motion.p {...show(1.05)} className="mt-5 max-w-xl text-muted leading-relaxed">
+            5+ years designing high-performance backend systems with Java, Spring Boot, Kafka and microservices —
+            from PCI-compliant card tokenization to production debugging at retail scale. On weekends I’m building{' '}
+            <a href="#projects" className="text-ink underline decoration-saffron/60 underline-offset-4 hover:decoration-saffron">Arth</a>, a
+            personal finance app for India.
+          </motion.p>
+
+          <motion.div {...show(1.2)} className="mt-10 flex flex-wrap items-center gap-4">
+            <Magnetic>
+              <a
+                href="#projects"
+                className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-ink text-night font-semibold px-7 py-4"
               >
-                <img
-                  src="/profile.png"
-                  alt="Sekhar Reddy — Senior Backend Engineer"
-                  className="w-full h-full object-cover object-top"
-                  loading="eager"
-                  draggable={false}
-                />
-                <div
-                  className="absolute inset-0"
-                  style={{ background: 'linear-gradient(180deg, transparent 60%, rgba(0,0,0,0.25) 100%)' }}
-                />
+                <span className="absolute inset-0 bg-gradient-to-r from-saffron to-ember translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)]" />
+                <span className="relative">See my work</span>
+                <ArrowDownRight size={18} className="relative group-hover:rotate-[-45deg] transition-transform duration-500" />
+              </a>
+            </Magnetic>
+            <Magnetic>
+              <a href="#contact" className="inline-flex items-center gap-2 rounded-full border border-white/15 px-7 py-4 hover:bg-white/5 transition">
+                Get in touch
+              </a>
+            </Magnetic>
+          </motion.div>
+
+          <motion.div {...show(1.35)} className="mt-10 flex flex-wrap gap-x-6 gap-y-2">
+            {socials.map((s) => (
+              <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="group eyebrow hover:text-ink transition inline-flex items-center gap-1">
+                <span className="relative">
+                  {s.label}
+                  <span className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-saffron transition-transform duration-500 group-hover:scale-x-100" />
+                </span>
+                <ArrowUpRight size={12} />
+              </a>
+            ))}
+          </motion.div>
+        </motion.div>
+
+        {/* Portrait */}
+        <motion.div style={{ y: yImg, scale }} className="order-1 lg:order-2 flex justify-center">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8, rotate: -6 }}
+            animate={ready ? { opacity: 1, scale: 1, rotate: 0 } : {}}
+            transition={{ duration: 1.3, delay: 0.3, ease }}
+            onMouseMove={(e) => {
+              const r = e.currentTarget.getBoundingClientRect();
+              setTilt({ x: (e.clientX - r.left) / r.width - 0.5, y: (e.clientY - r.top) / r.height - 0.5 });
+            }}
+            onMouseLeave={() => setTilt({ x: 0, y: 0 })}
+            style={{ rotateX: rx, rotateY: ry, transformPerspective: 900 }}
+            className="relative w-[min(58vw,340px)] aspect-[4/5]"
+            data-cursor
+          >
+            <div className="absolute -inset-10 rounded-full bg-gradient-to-br from-saffron/30 via-ember/10 to-violet/30 blur-3xl" />
+            <div className="spin-border relative h-full w-full rounded-[2rem]">
+              <div className="relative h-full w-full overflow-hidden rounded-[2rem] bg-panel">
+                <img src={`${import.meta.env.BASE_URL}profile.png`} alt="Sekhar Reddy" className="h-full w-full object-cover object-top scale-105" draggable={false} />
+                <div className="absolute inset-0 bg-gradient-to-t from-night/80 via-transparent to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
+                  <div>
+                    <p className="font-display font-semibold text-sm sm:text-base">SDE II</p>
+                    <p className="text-[10px] sm:text-xs text-muted font-mono">@ Amazon · since Nov 2026</p>
+                  </div>
+                  <span className="grid place-items-center w-10 h-10 rounded-full bg-saffron text-night font-display font-bold text-sm">a</span>
+                </div>
               </div>
+            </div>
 
-              {/* Floating badge — Open to work */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.7, y: 10 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                transition={{ delay: 1.4, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                className="absolute -bottom-3 -right-3 sm:-bottom-4 sm:-right-4 flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl sm:rounded-2xl"
-                style={{
-                  background: 'rgba(15,15,17,0.95)',
-                  border: '1px solid rgba(255,255,255,0.1)',
-                  backdropFilter: 'blur(20px)',
-                  boxShadow: '0 8px 30px rgba(0,0,0,0.5)',
-                }}
+            {chips.map(({ t, c, d }) => (
+              <motion.span
+                key={t}
+                initial={{ opacity: 0, scale: 0.5 }}
+                animate={ready ? { opacity: 1, scale: 1 } : {}}
+                transition={{ delay: 1.3 + d * 0.15, type: 'spring', stiffness: 220, damping: 14 }}
+                className={`absolute ${c} hidden sm:block`}
               >
-                <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#00C896] animate-pulse" />
-                <span className="text-white text-[11px] sm:text-xs font-medium whitespace-nowrap">Open to work</span>
-              </motion.div>
+                <span className="float chip glass !bg-night/60 !text-ink !text-[13px] !px-3.5 !py-1.5 shadow-xl" style={{ animationDelay: `${d}s` }}>
+                  <span className="mr-2 inline-block w-1.5 h-1.5 rounded-full bg-saffron" />
+                  {t}
+                </span>
+              </motion.span>
+            ))}
 
-              {/* Years badge */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.7, x: -10 }}
-                animate={{ opacity: 1, scale: 1, x: 0 }}
-                transition={{ delay: 1.7, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                className="absolute -top-3 -left-3 sm:-top-4 sm:-left-4 flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl"
-                style={{
-                  background: 'rgba(15,15,17,0.95)',
-                  border: '1px solid rgba(255,255,255,0.1)',
-                  backdropFilter: 'blur(20px)',
-                  boxShadow: '0 8px 30px rgba(0,0,0,0.5)',
-                }}
-              >
-                <span className="text-[#0071e3] text-xs font-bold">5+</span>
-                <span className="text-white/60 text-[10px] sm:text-[11px]">yrs exp</span>
-              </motion.div>
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              animate={ready ? { opacity: 1, x: 0 } : {}}
+              transition={{ delay: 1.8, duration: 0.8, ease }}
+              className="absolute -top-5 -right-4 glass !bg-night/70 rounded-2xl px-4 py-3 shadow-2xl"
+            >
+              <p className="font-display text-3xl font-bold leading-none">
+                5<span className="text-saffron">+</span>
+              </p>
+              <p className="text-[11px] text-muted font-mono mt-1">years shipping</p>
             </motion.div>
           </motion.div>
-        </div>
-      </motion.div>
+        </motion.div>
+      </div>
 
-      {/* ── Scroll cue ── */}
       <motion.div
-        style={{ opacity: scrollCueOp }}
         initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 2.5, duration: 1 }}
-        className="absolute bottom-6 sm:bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 pointer-events-none"
+        animate={ready ? { opacity: 1 } : {}}
+        transition={{ delay: 2 }}
+        style={{ opacity: fade }}
+        className="absolute bottom-6 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-2"
       >
-        <span className="text-[#444] text-[9px] tracking-[0.3em] uppercase font-medium">Scroll</span>
-        <div className="w-px h-8 sm:h-10 relative overflow-hidden">
-          <motion.div
-            animate={{ y: ['-100%', '200%'] }}
-            transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
-            className="absolute inset-x-0 h-full bg-gradient-to-b from-transparent via-white/30 to-transparent"
+        <span className="eyebrow !text-[10px]">Scroll</span>
+        <span className="relative w-5 h-8 rounded-full border border-white/20">
+          <motion.span
+            className="absolute left-1/2 top-1.5 -translate-x-1/2 w-1 h-1.5 rounded-full bg-saffron"
+            animate={{ y: [0, 12, 0], opacity: [1, 0.2, 1] }}
+            transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
           />
-        </div>
+        </span>
       </motion.div>
     </section>
   );
