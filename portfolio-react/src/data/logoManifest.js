@@ -1,18 +1,8 @@
-// Logo files in /public/logos. SVGs come from Wikimedia Commons via
-// `node scripts/import-logos.mjs <portfolio-logos.json> <bytexl.png>`.
+// Square raster icons in /public/logos, for companies without a vector glyph in brandIcons.js
 export const logoManifest = {
-  amazon: '/logos/amazon.svg',
-  tesco: '/logos/tesco.svg',
-  oracle: '/logos/oracle.svg',
-  techolution: '/logos/techolution.png',
-  ford: '/logos/ford.svg',
-  bytexl: '/logos/bytexl.png',
-  jpmc: '/logos/jpmc.svg',
-  interactive_brokers: '/logos/interactive_brokers.svg',
-  idfc: '/logos/idfc.svg',
-  morgan_stanley: '/logos/morgan_stanley.svg',
-  mthree: '/logos/mthree.svg',
-  cognizant: '/logos/cognizant.svg',
-  mindtree: '/logos/mindtree.svg',
-  accenture: '/logos/accenture.svg',
+  techolution: { src: '/logos/techolution.png', bg: '#3b8cff', scale: 118 },
+  bytexl: { src: '/logos/bytexl.png', bg: '#ffffff', scale: 56 },
+  interactive_brokers: { src: '/logos/interactive_brokers.png', fit: 'cover' },
+  idfc: { src: '/logos/idfc.png', bg: '#ffffff', scale: 64 },
+  mindtree: { src: '/logos/mindtree.png', bg: '#ff5c46', scale: 112 },
 };

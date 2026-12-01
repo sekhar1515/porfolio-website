@@ -12,11 +12,11 @@ const path = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${(i / (pts.length - 1)) 
 const area = `${path} L ${W} ${H} L 0 ${H} Z`;
 
 const cats = [
-  { n: 'Food & groceries', v: 32, c: '#FF9F1C' },
-  { n: 'Rent', v: 28, c: '#FF6B2C' },
-  { n: 'Travel', v: 14, c: '#8B5CF6' },
-  { n: 'Bills', v: 11, c: '#2DD4BF' },
-  { n: 'Shopping', v: 9, c: '#F472B6' },
+  { n: 'Food & groceries', v: 32, c: '#ff9f0a' },
+  { n: 'Rent', v: 28, c: '#ff6b2c' },
+  { n: 'Travel', v: 14, c: '#bf5af2' },
+  { n: 'Bills', v: 11, c: '#64d2ff' },
+  { n: 'Shopping', v: 9, c: '#ff375f' },
 ];
 
 const txns = [
@@ -61,15 +61,15 @@ function TxnFeed() {
             transition={{ duration: 0.5, ease }}
             className="flex items-center gap-3 rounded-xl bg-white/[0.035] border border-white/[0.06] px-3 py-2.5"
           >
-            <div className="w-8 h-8 shrink-0 rounded-lg bg-gradient-to-br from-white/10 to-white/0 grid place-items-center font-mono text-[10px] text-ink/70">
+            <div className="w-8 h-8 shrink-0 rounded-lg bg-gradient-to-br from-white/10 to-white/0 grid place-items-center font-mono text-[10px] text-white/70">
               {t.who[0]}
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-[12px] text-ink/90 truncate">{t.who}</p>
-              <p className="text-[11px] text-muted font-mono truncate">“{t.note}”</p>
+              <p className="text-[12px] text-white/90 truncate">{t.who}</p>
+              <p className="text-[11px] text-[#86868b] font-mono truncate">“{t.note}”</p>
             </div>
             <div className="text-right">
-              <p className="text-[12px] font-mono text-ink">−₹{t.amt.toLocaleString('en-IN')}</p>
+              <p className="text-[12px] font-mono text-white">−₹{t.amt.toLocaleString('en-IN')}</p>
               {k === 0 ? (
                 <AnimatePresence mode="wait">
                   {done ? (
@@ -77,18 +77,18 @@ function TxnFeed() {
                       key="y"
                       initial={{ scale: 0.6, opacity: 0 }}
                       animate={{ scale: 1, opacity: 1 }}
-                      className="inline-flex items-center gap-1 text-[10px] text-mint"
+                      className="inline-flex items-center gap-1 text-[10px] text-[#30d158]"
                     >
                       <Check size={10} /> {t.cat}
                     </motion.span>
                   ) : (
-                    <motion.span key="n" exit={{ opacity: 0 }} className="text-[10px] text-saffron">
+                    <motion.span key="n" exit={{ opacity: 0 }} className="text-[10px] text-[#ff9f0a]">
                       Review…
                     </motion.span>
                   )}
                 </AnimatePresence>
               ) : (
-                <span className="text-[10px] text-muted">{t.cat}</span>
+                <span className="text-[10px] text-[#86868b]">{t.cat}</span>
               )}
             </div>
           </motion.div>
@@ -120,14 +120,14 @@ export default function ArthMock() {
         initial={{ opacity: 0, y: 60, rotateZ: 2 }}
         animate={inView ? { opacity: 1, y: 0, rotateZ: 0 } : {}}
         transition={{ duration: 1.1, ease }}
-        className="relative rounded-[1.6rem] border border-white/10 bg-[#0B0B11]/90 shadow-[0_40px_120px_-20px_rgba(255,120,30,0.25)] overflow-hidden"
+        className="relative rounded-[1.6rem] border border-white/10 bg-[#0B0B11]/90 shadow-[0_40px_120px_-30px_rgba(255,140,60,0.35)] overflow-hidden"
       >
         {/* Window chrome */}
         <div className="flex items-center gap-2 px-4 py-3 border-b border-white/[0.06]">
           <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f57]" />
           <span className="w-2.5 h-2.5 rounded-full bg-[#febc2e]" />
           <span className="w-2.5 h-2.5 rounded-full bg-[#28c840]" />
-          <span className="mx-auto text-[11px] font-mono text-muted">Arth · demo data</span>
+          <span className="mx-auto text-[11px] font-mono text-[#86868b]">Arth · demo data</span>
           <span className="w-10" />
         </div>
 
@@ -136,8 +136,8 @@ export default function ArthMock() {
           <div className="sm:col-span-3 rounded-2xl bg-white/[0.03] border border-white/[0.06] p-4">
             <div className="flex items-start justify-between">
               <div>
-                <p className="text-[11px] text-muted font-mono uppercase tracking-wider">Net worth</p>
-                <p className="font-display text-2xl sm:text-3xl font-bold mt-1 tabular-nums">
+                <p className="text-[11px] text-[#86868b] font-mono uppercase tracking-wider">Net worth</p>
+                <p className="text-2xl sm:text-3xl font-bold mt-1 tabular-nums">
                   {inView ? <CountUp to={2486320} prefix="₹" duration={2.4} /> : '₹0'}
                 </p>
               </div>
@@ -145,7 +145,7 @@ export default function ArthMock() {
                 initial={{ opacity: 0, scale: 0.6 }}
                 animate={inView ? { opacity: 1, scale: 1 } : {}}
                 transition={{ delay: 1.6, type: 'spring' }}
-                className="rounded-full bg-mint/15 text-mint text-[11px] font-mono px-2 py-0.5"
+                className="rounded-full bg-[#30d158]/15 text-[#30d158] text-[11px] font-mono px-2 py-0.5"
               >
                 ▲ 12.4% FY
               </motion.span>
@@ -185,16 +185,16 @@ export default function ArthMock() {
             <div className="mt-3 grid grid-cols-3 gap-2">
               {holdings.map((h, i) => (
                 <div key={h.n} className="rounded-lg bg-white/[0.03] p-2">
-                  <p className="text-[10px] text-muted truncate">{h.n}</p>
+                  <p className="text-[10px] text-[#86868b] truncate">{h.n}</p>
                   <div className="mt-1.5 h-1 rounded-full bg-white/10 overflow-hidden">
                     <motion.div
-                      className="h-full rounded-full bg-gradient-to-r from-saffron to-ember"
+                      className="h-full rounded-full bg-gradient-to-r from-[#ff9f0a] to-[#ff6b2c]"
                       initial={{ width: 0 }}
                       animate={inView ? { width: `${h.v}%` } : {}}
                       transition={{ delay: 1 + i * 0.15, duration: 1.2, ease }}
                     />
                   </div>
-                  <p className="text-[10px] font-mono mt-1 text-ink/80">{h.v}%</p>
+                  <p className="text-[10px] font-mono mt-1 text-white/80">{h.v}%</p>
                 </div>
               ))}
             </div>
@@ -202,13 +202,13 @@ export default function ArthMock() {
 
           {/* Spending */}
           <div className="sm:col-span-2 rounded-2xl bg-white/[0.03] border border-white/[0.06] p-4">
-            <p className="text-[11px] text-muted font-mono uppercase tracking-wider">This month</p>
+            <p className="text-[11px] text-[#86868b] font-mono uppercase tracking-wider">This month</p>
             <div className="mt-3 space-y-2.5">
               {cats.map((c, i) => (
                 <div key={c.n}>
                   <div className="flex justify-between text-[11px]">
-                    <span className="text-ink/80">{c.n}</span>
-                    <span className="font-mono text-muted">{c.v}%</span>
+                    <span className="text-white/80">{c.n}</span>
+                    <span className="font-mono text-[#86868b]">{c.v}%</span>
                   </div>
                   <div className="mt-1 h-1.5 rounded-full bg-white/[0.06] overflow-hidden">
                     <motion.div
@@ -222,18 +222,18 @@ export default function ArthMock() {
                 </div>
               ))}
             </div>
-            <div className="mt-4 rounded-xl border border-saffron/25 bg-saffron/[0.06] p-2.5">
-              <p className="text-[10px] font-mono text-saffron">Budget · Food</p>
-              <p className="text-[11px] text-ink/80 mt-0.5">75% used with 9 days left</p>
+            <div className="mt-4 rounded-xl border border-[#ff9f0a]/25 bg-[#ff9f0a]/[0.06] p-2.5">
+              <p className="text-[10px] font-mono text-[#ff9f0a]">Budget · Food</p>
+              <p className="text-[11px] text-white/80 mt-0.5">75% used with 9 days left</p>
             </div>
           </div>
 
           {/* Review feed */}
           <div className="sm:col-span-5 rounded-2xl bg-white/[0.03] border border-white/[0.06] p-4">
             <div className="flex items-center justify-between mb-3">
-              <p className="text-[11px] text-muted font-mono uppercase tracking-wider">Review queue · learns from your notes</p>
-              <span className="flex items-center gap-1.5 text-[10px] text-mint font-mono">
-                <span className="w-1.5 h-1.5 rounded-full bg-mint animate-pulse" /> live
+              <p className="text-[11px] text-[#86868b] font-mono uppercase tracking-wider">Review queue · learns from your notes</p>
+              <span className="flex items-center gap-1.5 text-[10px] text-[#30d158] font-mono">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#30d158] animate-pulse" /> live
               </span>
             </div>
             {inView && <TxnFeed />}
@@ -248,13 +248,13 @@ export default function ArthMock() {
         transition={{ delay: 1.4, duration: 0.9, ease }}
         className="absolute -right-2 sm:-right-8 -top-8 hidden sm:block"
       >
-        <div className="float glass !bg-night/80 rounded-2xl p-3 pr-4 flex items-center gap-3 shadow-2xl max-w-[260px]">
-          <span className="w-9 h-9 rounded-xl bg-gradient-to-br from-saffron to-ember grid place-items-center text-night shrink-0">
+        <div className="bg-[#2c2c2e]/80 backdrop-blur-xl border border-white/10 rounded-2xl p-3 pr-4 flex items-center gap-3 shadow-2xl max-w-[260px]">
+          <span className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#ff9f0a] to-[#ff6b2c] grid place-items-center text-black shrink-0">
             <Bell size={16} />
           </span>
           <div>
             <p className="text-[12px] font-medium">UPI debit · ₹1,250</p>
-            <p className="text-[11px] text-muted">What was this for?</p>
+            <p className="text-[11px] text-[#86868b]">What was this for?</p>
           </div>
         </div>
       </motion.div>

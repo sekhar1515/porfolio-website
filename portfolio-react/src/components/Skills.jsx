@@ -1,54 +1,42 @@
 import { motion } from 'framer-motion';
 import { Server, Code2, Database, Cloud, ShieldCheck, Boxes, Layout, Bot, Zap } from 'lucide-react';
 import { skillGroups } from '../data/skills';
-import { SectionHeading, ease, spotlightHandlers } from '../lib/ui';
+import { Reveal, easeOut } from '../lib/ui';
 
 const icons = { Server, Code2, Database, Cloud, ShieldCheck, Boxes, Layout, Bot, Zap };
+const tints = ['#0071e3', '#bf4800', '#008009', '#5e5ce6', '#e30000', '#1d1d1f', '#0071e3', '#a54bd6', '#bf4800'];
 
 export default function Skills() {
   return (
-    <section id="skills" className="relative py-24 md:py-36 px-5 sm:px-8">
-      <div className="max-w-7xl mx-auto">
-        <SectionHeading index="03" eyebrow="Toolkit" title="The stack I" accent="reach for." sub="Backend-first, comfortable across the stack, and obsessed with things that stay up." />
+    <section id="skills" className="bg-white text-ink py-28 sm:py-40">
+      <div className="container-x">
+        <Reveal>
+          <h2 className="headline">Toolkit.</h2>
+          <p className="mt-4 text-[21px] text-gray-soft max-w-[560px] leading-snug">Backend-first, comfortable across the stack, and serious about things that stay up.</p>
+        </Reveal>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {skillGroups.map((g, gi) => {
+        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {skillGroups.map((g, i) => {
             const Icon = icons[g.icon];
             return (
               <motion.div
                 key={g.id}
-                {...spotlightHandlers()}
-                initial={{ opacity: 0, y: 40, scale: 0.97 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: true, margin: '-60px' }}
-                transition={{ duration: 0.8, delay: (gi % 4) * 0.07, ease }}
-                className={`spotlight group rounded-3xl border border-white/[0.08] bg-white/[0.025] p-6 ${g.span ?? ''}`}
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-8% 0px' }}
+                transition={{ duration: 0.9, delay: (i % 3) * 0.08, ease: easeOut }}
+                whileHover={{ y: -4 }}
+                className="rounded-[28px] bg-mist p-8"
               >
-                <div className="flex items-center justify-between">
-                  <span className="grid place-items-center w-11 h-11 rounded-2xl bg-gradient-to-br from-saffron/20 to-ember/5 text-saffron border border-saffron/20 group-hover:rotate-[-8deg] group-hover:scale-110 transition-transform duration-500">
-                    <Icon size={20} />
-                  </span>
-                  <span className="font-mono text-[11px] text-dim">{String(gi + 1).padStart(2, '0')}</span>
-                </div>
-                <h3 className="mt-5 font-display text-xl font-semibold tracking-tight">{g.label}</h3>
-                <motion.div
-                  className="mt-4 flex flex-wrap gap-2"
-                  initial="hidden"
-                  whileInView="show"
-                  viewport={{ once: true }}
-                  variants={{ hidden: {}, show: { transition: { staggerChildren: 0.035, delayChildren: 0.25 } } }}
-                >
+                <Icon size={30} strokeWidth={1.7} color={tints[i]} />
+                <h3 className="mt-6 text-[21px] font-semibold tracking-[-0.015em]">{g.label}</h3>
+                <ul className="mt-4 flex flex-wrap gap-2">
                   {g.skills.map((s) => (
-                    <motion.span
-                      key={s}
-                      variants={{ hidden: { opacity: 0, y: 10, scale: 0.9 }, show: { opacity: 1, y: 0, scale: 1 } }}
-                      whileHover={{ y: -3, borderColor: 'rgba(255,159,28,0.5)', color: '#FFD08A' }}
-                      className="chip cursor-default"
-                    >
+                    <li key={s} className="rounded-full bg-white px-3 py-1.5 text-[14px] text-ink/80 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
                       {s}
-                    </motion.span>
+                    </li>
                   ))}
-                </motion.div>
+                </ul>
               </motion.div>
             );
           })}

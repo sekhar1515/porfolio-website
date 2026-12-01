@@ -1,47 +1,37 @@
+import { motion } from 'framer-motion';
 import { companies } from '../data/companiesData';
 import CompanyLogo from './CompanyLogo';
-import VelocityMarquee from './VelocityMarquee';
-import { SectionHeading } from '../lib/ui';
+import { Reveal } from '../lib/ui';
 
-function Pill({ c }) {
-  return (
-    <div className="group mx-2.5 flex items-center gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.025] px-5 py-3.5 transition-all duration-500 hover:-translate-y-1 hover:border-white/20 hover:bg-white/[0.06]">
-      <div className="grayscale brightness-75 group-hover:grayscale-0 group-hover:brightness-100 transition duration-500">
-        <CompanyLogo id={c.id} name={c.name} domain={c.domain} initials={c.initials} color={c.color} size={40} />
-      </div>
-      <div>
-        <p className="text-sm font-medium text-ink/80 group-hover:text-ink transition">{c.name}</p>
-        <p className="text-[11px] text-dim font-mono">{c.subtitle}</p>
-      </div>
-    </div>
-  );
-}
-
+/* Laid out like a home screen: app icons with labels, popping in one by one. */
 export default function Companies() {
-  const half = Math.ceil(companies.length / 2);
   return (
-    <section id="companies" className="relative py-24 md:py-32">
-      <div className="px-5 sm:px-8 max-w-7xl mx-auto">
-        <SectionHeading
-          index="04"
-          eyebrow="Offers"
-          title="Cracked 13+"
-          accent="companies."
-          sub="Rigorous loops, selective teams — from global banks to Amazon."
-          align="center"
-        />
-      </div>
-      <div className="relative space-y-4 [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
-        <VelocityMarquee baseVelocity={-1.2}>
-          {companies.slice(0, half).map((c) => (
-            <Pill key={c.id} c={c} />
+    <section id="companies" className="bg-mist text-ink py-28 sm:py-40">
+      <div className="container-x text-center">
+        <Reveal>
+          <h2 className="headline">Offers from 13+ companies.</h2>
+          <p className="mx-auto mt-4 text-[21px] text-gray-soft max-w-[560px] leading-snug">Rigorous interview loops, selective teams — from global banks to Amazon.</p>
+        </Reveal>
+
+        <motion.ul
+          className="mx-auto mt-16 grid max-w-[880px] grid-cols-4 sm:grid-cols-5 md:grid-cols-7 gap-x-4 gap-y-10"
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, margin: '-10% 0px' }}
+          variants={{ hidden: {}, show: { transition: { staggerChildren: 0.045 } } }}
+        >
+          {companies.map((c) => (
+            <motion.li
+              key={c.id}
+              variants={{ hidden: { opacity: 0, scale: 0.6, y: 20 }, show: { opacity: 1, scale: 1, y: 0, transition: { type: 'spring', stiffness: 260, damping: 20 } } }}
+              whileHover={{ y: -6, scale: 1.05 }}
+              className="flex flex-col items-center gap-2.5"
+            >
+              <CompanyLogo id={c.id} name={c.name} size={76} />
+              <span className="text-[13px] leading-tight text-ink/80 max-w-[96px]">{c.name}</span>
+            </motion.li>
           ))}
-        </VelocityMarquee>
-        <VelocityMarquee baseVelocity={1.2}>
-          {companies.slice(half).map((c) => (
-            <Pill key={c.id} c={c} />
-          ))}
-        </VelocityMarquee>
+        </motion.ul>
       </div>
     </section>
   );

@@ -1,113 +1,98 @@
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
-import { ease } from '../lib/ui';
+import { AnimatePresence, motion } from 'framer-motion';
+import { easeOut } from '../lib/ui';
 
 const items = [
-  { id: 'home', label: 'Home' },
   { id: 'experience', label: 'Experience' },
-  { id: 'projects', label: 'Projects' },
+  { id: 'arth', label: 'Arth' },
   { id: 'skills', label: 'Skills' },
+  { id: 'companies', label: 'Offers' },
   { id: 'contact', label: 'Contact' },
 ];
 
 function go(id) {
   const el = document.getElementById(id);
-  if (!el) return;
-  window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 70, behavior: 'smooth' });
+  if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 48, behavior: 'smooth' });
 }
 
-export default function Navbar({ ready }) {
-  const [active, setActive] = useState('home');
+export default function Navbar() {
   const [open, setOpen] = useState(false);
-  const [hidden, setHidden] = useState(false);
-  const { scrollY, scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
-
-  useMotionValueEvent(scrollY, 'change', (v) => {
-    const prev = scrollY.getPrevious() ?? 0;
-    setHidden(v > prev && v > 400 && !open);
-  });
+  const [active, setActive] = useState('');
 
   useEffect(() => {
     const obs = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      (es) => es.forEach((e) => e.isIntersecting && setActive(e.target.id)),
       { rootMargin: '-45% 0px -50% 0px' },
     );
-    items.forEach(({ id }) => {
+    ['home', ...items.map((i) => i.id)].forEach((id) => {
       const el = document.getElementById(id);
       if (el) obs.observe(el);
     });
     return () => obs.disconnect();
   }, []);
 
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : '';
+  }, [open]);
+
   return (
     <>
-      <motion.div className="fixed top-0 left-0 right-0 h-[2px] z-[200] origin-left bg-gradient-to-r from-saffron via-ember to-pink-400" style={{ scaleX: progress }} />
-
-      <motion.header
-        initial={{ y: -100, opacity: 0 }}
-        animate={ready ? { y: hidden ? -100 : 0, opacity: 1 } : {}}
-        transition={{ duration: 0.7, ease }}
-        className="fixed top-4 inset-x-0 z-[150] flex justify-center px-4"
+      <header
+        className="fixed inset-x-0 top-0 z-50 h-12 border-b border-white/[0.08]"
+        style={{ background: 'rgba(22,22,23,0.72)', backdropFilter: 'saturate(180%) blur(20px)', WebkitBackdropFilter: 'saturate(180%) blur(20px)' }}
       >
-        <nav className="glass rounded-full pl-5 pr-2 py-2 flex items-center gap-2 md:gap-6 shadow-[0_10px_40px_rgba(0,0,0,0.45)]">
-          <button onClick={() => go('home')} className="font-display font-bold text-lg tracking-tight mr-1">
-            SR<span className="text-saffron">.</span>
+        <nav className="container-x flex h-full items-center justify-between">
+          <button onClick={() => go('home')} className="text-[15px] font-semibold tracking-[-0.01em] text-white/90 hover:text-white transition-colors">
+            Sekhar Reddy
           </button>
-          <ul className="hidden md:flex items-center gap-1">
+          <ul className="hidden md:flex items-center gap-8">
             {items.map(({ id, label }) => (
-              <li key={id} className="relative">
+              <li key={id}>
                 <button
                   onClick={() => go(id)}
-                  className={`relative z-10 px-4 py-2 text-sm rounded-full transition-colors duration-300 ${active === id ? 'text-night' : 'text-muted hover:text-ink'}`}
+                  className={`text-[12px] tracking-[0.01em] transition-colors duration-300 ${active === id ? 'text-white' : 'text-[#d2d2d7]/80 hover:text-white'}`}
                 >
                   {label}
                 </button>
-                {active === id && (
-                  <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-full bg-ink" transition={{ type: 'spring', stiffness: 380, damping: 32 }} />
-                )}
               </li>
             ))}
           </ul>
-          <a
-            href="mailto:sekharreddy1515@gmail.com"
-            className="hidden md:inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-saffron to-ember text-night text-sm font-semibold px-4 py-2 hover:brightness-110 transition"
-          >
-            Say hi
-          </a>
-          <button onClick={() => setOpen((o) => !o)} className="md:hidden w-10 h-10 grid place-items-center rounded-full bg-white/5" aria-label="Menu">
-            {open ? <X size={18} /> : <Menu size={18} />}
-          </button>
+          <div className="flex items-center gap-3">
+            <a href="mailto:sekharreddy1515@gmail.com" className="hidden sm:inline-flex rounded-full bg-blue px-3 py-1 text-[12px] text-white hover:bg-blue-hover transition-colors">
+              Say hello
+            </a>
+            <button onClick={() => setOpen((o) => !o)} aria-label="Menu" className="md:hidden relative w-8 h-8">
+              <motion.span className="absolute left-2 right-2 h-[1.5px] bg-white rounded" animate={open ? { top: 15, rotate: 45 } : { top: 12, rotate: 0 }} transition={{ duration: 0.3, ease: easeOut }} />
+              <motion.span className="absolute left-2 right-2 h-[1.5px] bg-white rounded" animate={open ? { top: 15, rotate: -45 } : { top: 19, rotate: 0 }} transition={{ duration: 0.3, ease: easeOut }} />
+            </button>
+          </div>
         </nav>
-      </motion.header>
+      </header>
 
       <AnimatePresence>
         {open && (
           <motion.div
-            className="fixed inset-0 z-[140] bg-night/95 backdrop-blur-xl md:hidden flex flex-col justify-center px-8"
-            initial={{ clipPath: 'circle(0% at 90% 5%)' }}
-            animate={{ clipPath: 'circle(150% at 90% 5%)' }}
-            exit={{ clipPath: 'circle(0% at 90% 5%)' }}
-            transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
+            className="fixed inset-0 top-12 z-40 bg-[#161617] md:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
           >
-            {items.map(({ id, label }, i) => (
-              <div key={id} className="overflow-hidden">
-                <motion.button
-                  initial={{ y: '100%' }}
-                  animate={{ y: 0 }}
-                  transition={{ delay: 0.2 + i * 0.06, duration: 0.6, ease }}
-                  onClick={() => {
-                    setOpen(false);
-                    setTimeout(() => go(id), 300);
-                  }}
-                  className="font-display text-5xl font-semibold tracking-tight py-2 flex items-baseline gap-4"
-                >
-                  <span className="font-mono text-xs text-saffron">0{i + 1}</span>
-                  <span className={active === id ? 'text-gradient' : ''}>{label}</span>
-                </motion.button>
-              </div>
-            ))}
+            <ul className="container-x pt-8">
+              {items.map(({ id, label }, i) => (
+                <motion.li key={id} initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 + i * 0.04, duration: 0.4, ease: easeOut }}>
+                  <button
+                    onClick={() => {
+                      setOpen(false);
+                      setTimeout(() => go(id), 250);
+                    }}
+                    className="py-2 text-[28px] font-semibold tracking-[-0.02em] text-[#e8e8ed]"
+                  >
+                    {label}
+                  </button>
+                </motion.li>
+              ))}
+            </ul>
           </motion.div>
         )}
       </AnimatePresence>

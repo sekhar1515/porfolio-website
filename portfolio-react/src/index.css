@@ -2,175 +2,78 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --mx: 50vw;
-  --my: 30vh;
-  color-scheme: dark;
-}
-
 html {
-  background: #07070b;
+  background: #000;
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 }
 
 body {
-  @apply bg-night text-ink font-sans antialiased;
+  @apply bg-black text-white font-sans antialiased;
   overflow-x: hidden;
+  text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background: #ff9f1c;
-  color: #07070b;
+  background: rgba(0, 113, 227, 0.35);
 }
 
-::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: #07070b; }
-::-webkit-scrollbar-thumb { background: #24232b; border-radius: 99px; }
-::-webkit-scrollbar-thumb:hover { background: #3a3842; }
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1120px] px-6 sm:px-8;
+  }
 
-/* ── Text treatments ───────────────────────────────── */
-.text-gradient {
-  background: linear-gradient(100deg, #ffd08a 0%, #ff9f1c 35%, #ff6b2c 65%, #f472b6 100%);
-  background-size: 200% auto;
+  /* Apple-style section headline */
+  .headline {
+    @apply font-semibold tracking-tighter2 leading-[1.05];
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+  }
+
+  .eyebrow {
+    @apply text-[17px] sm:text-[21px] font-semibold tracking-[-0.01em];
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-full bg-blue px-[22px] py-[12px] text-[17px] font-normal text-white transition-colors duration-200 hover:bg-blue-hover;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-full border border-blue px-[22px] py-[11px] text-[17px] text-blue transition-colors duration-200 hover:bg-blue hover:text-white;
+  }
+
+  .link-apple {
+    @apply inline-flex items-center gap-1.5 text-[17px] text-blue hover:underline underline-offset-4;
+  }
+  .on-dark .link-apple {
+    @apply text-blue-sky;
+  }
+  .on-dark .btn-secondary {
+    @apply border-blue-sky text-blue-sky hover:bg-blue-sky hover:text-black;
+  }
+}
+
+/* Product-name gradient, used once (Arth) */
+.text-arth {
+  background: linear-gradient(90deg, #ffb340 0%, #ff7a3d 45%, #ff3b6b 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: shimmer 6s linear infinite;
 }
 
-.text-outline {
-  -webkit-text-stroke: 1px rgba(244, 241, 234, 0.25);
-  color: transparent;
+/* Squircle-ish app icon */
+.app-icon {
+  border-radius: 22.5%;
+  box-shadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.08),
+    0 1px 2px rgba(0, 0, 0, 0.08),
+    0 8px 24px -8px rgba(0, 0, 0, 0.25);
 }
-
-@keyframes shimmer {
-  to { background-position: -200% center; }
-}
-
-/* ── Background layers ─────────────────────────────── */
-.aurora-blob {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(90px);
-  opacity: 0.5;
-  will-change: transform;
-}
-.aurora-1 { animation: drift1 22s ease-in-out infinite alternate; }
-.aurora-2 { animation: drift2 26s ease-in-out infinite alternate; }
-.aurora-3 { animation: drift3 30s ease-in-out infinite alternate; }
-
-@keyframes drift1 { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(18vw, 14vh) scale(1.25); } }
-@keyframes drift2 { 0% { transform: translate(0, 0) scale(1.1); } 100% { transform: translate(-20vw, 10vh) scale(0.9); } }
-@keyframes drift3 { 0% { transform: translate(0, 0) scale(0.9); } 100% { transform: translate(10vw, -18vh) scale(1.2); } }
-
-.grid-bg {
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 75%);
-}
-
-.grain {
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.55'/></svg>");
-  opacity: 0.06;
-  mix-blend-mode: overlay;
-}
-
-.spot-follow {
-  background: radial-gradient(600px circle at var(--mx) var(--my), rgba(255, 159, 28, 0.07), transparent 45%);
-}
-
-/* ── Cards ─────────────────────────────────────────── */
-.glass {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-}
-
-.spotlight {
-  position: relative;
-  isolation: isolate;
-  --sx: 50%;
-  --sy: 50%;
-}
-.spotlight::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(380px circle at var(--sx) var(--sy), rgba(255, 159, 28, 0.12), transparent 60%);
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  z-index: -1;
-  pointer-events: none;
-}
-.spotlight::after {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1px;
-  background: radial-gradient(260px circle at var(--sx) var(--sy), rgba(255, 159, 28, 0.6), transparent 60%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  pointer-events: none;
-}
-.spotlight:hover::before,
-.spotlight:hover::after { opacity: 1; }
-
-/* Rotating gradient border */
-.spin-border {
-  position: relative;
-  isolation: isolate;
-}
-.spin-border::before {
-  content: '';
-  position: absolute;
-  inset: -1.5px;
-  border-radius: inherit;
-  background: conic-gradient(from var(--angle), #ff9f1c, #ff6b2c, #f472b6, #8b5cf6, #2dd4bf, #ff9f1c);
-  animation: spin-angle 6s linear infinite;
-  z-index: -1;
-}
-@property --angle {
-  syntax: '<angle>';
-  initial-value: 0deg;
-  inherits: false;
-}
-/* when combined with .spotlight, keep the rotating border visible */
-.spotlight.spin-border::before { opacity: 1; background: conic-gradient(from var(--angle), #ff9f1c, #ff6b2c, #f472b6, #8b5cf6, #2dd4bf, #ff9f1c); inset: -1.5px; }
-@keyframes spin-angle { to { --angle: 360deg; } }
-
-.chip {
-  @apply inline-flex items-center rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[12px] text-ink/80 font-mono;
-}
-
-.eyebrow {
-  @apply font-mono text-[11px] uppercase tracking-[0.25em] text-muted;
-}
-
-@keyframes float-y {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
-.float { animation: float-y 5s ease-in-out infinite; }
-
-@keyframes ping-soft {
-  0% { transform: scale(1); opacity: 0.7; }
-  100% { transform: scale(2.4); opacity: 0; }
-}
-.ping-soft { animation: ping-soft 1.8s cubic-bezier(0, 0, 0.2, 1) infinite; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
 }

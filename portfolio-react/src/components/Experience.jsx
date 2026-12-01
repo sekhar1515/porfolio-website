@@ -1,145 +1,85 @@
-import { useRef, useState } from 'react';
-import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
-import { ChevronDown, MapPin } from 'lucide-react';
+import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { experiences } from '../data/experience';
 import CompanyLogo from './CompanyLogo';
-import { RichText, SectionHeading, ease, spotlightHandlers } from '../lib/ui';
+import { Reveal, RichText, easeOut } from '../lib/ui';
 
-function Item({ exp, index }) {
-  const [open, setOpen] = useState(index === 1);
-  const hasMore = exp.highlights.length > 0;
-
+function PlusButton({ open, onClick }) {
   return (
-    <motion.li
-      initial={{ opacity: 0, x: 40 }}
-      whileInView={{ opacity: 1, x: 0 }}
-      viewport={{ once: true, margin: '-100px' }}
-      transition={{ duration: 0.9, ease }}
-      className="relative pl-10 md:pl-16 pb-10 last:pb-0"
+    <button
+      onClick={onClick}
+      aria-label={open ? 'Show less' : 'Show more'}
+      className="grid place-items-center w-9 h-9 rounded-full bg-ink text-white hover:bg-black transition-colors shrink-0"
     >
-      {/* Node */}
-      <motion.span
-        initial={{ scale: 0 }}
-        whileInView={{ scale: 1 }}
-        viewport={{ once: true, margin: '-100px' }}
-        transition={{ type: 'spring', stiffness: 300, damping: 15, delay: 0.2 }}
-        className="absolute left-0 md:left-[7px] top-8 -translate-x-1/2 md:translate-x-0 w-4 h-4 rounded-full border-2 border-night"
-        style={{ background: exp.color, boxShadow: `0 0 0 4px ${exp.color}25, 0 0 24px ${exp.color}80` }}
-      >
-        {exp.current && <span className="absolute inset-0 rounded-full ping-soft" style={{ background: exp.color }} />}
-      </motion.span>
+      <motion.svg viewBox="0 0 16 16" width="14" height="14" animate={{ rotate: open ? 45 : 0 }} transition={{ duration: 0.35, ease: easeOut }}>
+        <path d="M8 2v12M2 8h12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      </motion.svg>
+    </button>
+  );
+}
 
-      <div
-        {...spotlightHandlers()}
-        className={`spotlight rounded-3xl p-6 md:p-8 ${exp.featured ? 'spin-border' : ''}`}
-      >
-        <div className={`absolute inset-0 rounded-3xl ${exp.featured ? 'bg-panel' : 'glass'}`} style={{ zIndex: exp.featured ? -1 : -2 }} />
-        {exp.featured && (
-          <div
-            className="absolute inset-0 rounded-3xl opacity-60 pointer-events-none"
-            style={{ zIndex: -1, background: 'radial-gradient(600px circle at 100% 0%, rgba(255,153,0,0.18), transparent 50%)' }}
-          />
-        )}
+function Role({ exp, i }) {
+  const [open, setOpen] = useState(false);
+  const more = exp.highlights.length > 0;
+  return (
+    <Reveal delay={Math.min(i * 0.05, 0.2)} className="rounded-[28px] bg-white p-7 sm:p-10 shadow-[0_2px_12px_rgba(0,0,0,0.04)] hover:shadow-[0_12px_40px_rgba(0,0,0,0.08)] transition-shadow duration-500">
+      <div className="flex flex-col sm:flex-row sm:items-start gap-5 sm:gap-7">
+        <CompanyLogo id={exp.id} name={exp.company} size={64} />
+        <div className="flex-1 min-w-0">
+          {exp.current && <p className="text-[14px] font-semibold text-[#bf4800] mb-1">Current role</p>}
+          <h3 className="text-[24px] sm:text-[28px] font-semibold tracking-[-0.02em] text-ink leading-tight">{exp.role}</h3>
+          <p className="mt-1 text-[17px] text-gray-soft">
+            {exp.company} · {exp.location}
+          </p>
+          <p className="mt-5 text-[17px] leading-[1.5] text-ink/80 max-w-[640px]">{exp.teaser}</p>
 
-        <div className="flex flex-wrap items-start gap-4 md:gap-5">
-          <CompanyLogo id={exp.id} name={exp.company} domain={exp.domain} initials={exp.initials} color={exp.color} size={52} />
-          <div className="flex-1 min-w-[200px]">
-            <div className="flex flex-wrap items-center gap-2">
-              <h3 className="font-display text-xl md:text-2xl font-semibold tracking-tight">{exp.company}</h3>
-              {exp.current && (
-                <span className="rounded-full bg-saffron/15 text-saffron text-[10px] font-mono uppercase tracking-wider px-2 py-0.5">Current</span>
-              )}
-            </div>
-            <p className="text-ink/80 mt-0.5">{exp.role}</p>
-          </div>
-          <div className="text-left md:text-right">
-            <p className="font-mono text-xs text-ink/80">{exp.period}</p>
-            <p className="mt-1 text-xs text-muted inline-flex items-center gap-1">
-              <MapPin size={11} /> {exp.location}
-            </p>
+          <AnimatePresence initial={false}>
+            {open && (
+              <motion.ul
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: 'auto', opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: 0.5, ease: easeOut }}
+                className="overflow-hidden"
+              >
+                <div className="pt-6 space-y-4 max-w-[680px]">
+                  {exp.highlights.map((h, k) => (
+                    <li key={k} className="text-[16px] leading-[1.55] text-gray-soft list-none">
+                      <RichText text={h} />
+                    </li>
+                  ))}
+                </div>
+              </motion.ul>
+            )}
+          </AnimatePresence>
+
+          <div className="mt-6 flex items-center justify-between gap-4">
+            <p className="text-[14px] text-gray">{exp.tags.join('  ·  ')}</p>
           </div>
         </div>
-
-        <p className="mt-5 text-muted leading-relaxed">{exp.teaser}</p>
-
-        <AnimatePresence initial={false}>
-          {open && hasMore && (
-            <motion.ul
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: 'auto', opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.5, ease }}
-              className="overflow-hidden"
-            >
-              {exp.highlights.map((h, i) => (
-                <motion.li
-                  key={i}
-                  initial={{ opacity: 0, x: -10 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.08 * i + 0.1 }}
-                  className="mt-4 flex gap-3 text-[15px] text-muted leading-relaxed"
-                >
-                  <span className="mt-2.5 w-1.5 h-1.5 shrink-0 rounded-full" style={{ background: exp.color }} />
-                  <span>
-                    <RichText text={h} />
-                  </span>
-                </motion.li>
-              ))}
-            </motion.ul>
-          )}
-        </AnimatePresence>
-
-        <div className="mt-6 flex flex-wrap items-center gap-2">
-          {exp.tags.map((t) => (
-            <span key={t} className="chip">
-              {t}
-            </span>
-          ))}
-          {hasMore && (
-            <button
-              onClick={() => setOpen((o) => !o)}
-              className="ml-auto inline-flex items-center gap-1.5 text-sm text-ink/80 hover:text-saffron transition"
-            >
-              {open ? 'Less' : 'Impact'}
-              <motion.span animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.3 }}>
-                <ChevronDown size={16} />
-              </motion.span>
-            </button>
-          )}
+        <div className="flex sm:flex-col items-center sm:items-end justify-between gap-4 sm:self-stretch">
+          <p className="text-[14px] text-gray whitespace-nowrap">{exp.period}</p>
+          {more && <PlusButton open={open} onClick={() => setOpen((o) => !o)} />}
         </div>
       </div>
-    </motion.li>
+    </Reveal>
   );
 }
 
 export default function Experience() {
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 70%', 'end 60%'] });
-  const line = useSpring(scrollYProgress, { stiffness: 90, damping: 25 });
-
   return (
-    <section id="experience" className="relative py-24 md:py-36 px-5 sm:px-8">
-      <div className="max-w-7xl mx-auto grid lg:grid-cols-[0.8fr_1.2fr] gap-6 lg:gap-16">
-        <div className="lg:sticky lg:top-32 self-start">
-          <SectionHeading
-            index="01"
-            eyebrow="Experience"
-            title="Where I’ve"
-            accent="shipped."
-            sub="From automotive integrations to card payments, cloud infrastructure and retail tills — and now, Amazon."
-          />
-        </div>
-        <div ref={ref} className="relative">
-          <div className="absolute left-0 md:left-[14px] top-0 bottom-0 w-px bg-white/10" />
-          <motion.div
-            className="absolute left-0 md:left-[14px] top-0 bottom-0 w-px origin-top bg-gradient-to-b from-saffron via-ember to-violet"
-            style={{ scaleY: line }}
-          />
-          <ol>
-            {experiences.map((e, i) => (
-              <Item key={e.id} exp={e} index={i} />
-            ))}
-          </ol>
+    <section id="experience" className="bg-mist text-ink py-28 sm:py-40">
+      <div className="container-x max-w-[1000px]">
+        <Reveal>
+          <h2 className="headline">Experience.</h2>
+          <p className="mt-4 text-[21px] text-gray-soft max-w-[560px] leading-snug">
+            From automotive integrations to card payments, cloud infrastructure and retail — and now, Amazon.
+          </p>
+        </Reveal>
+        <div className="mt-14 space-y-5">
+          {experiences.map((e, i) => (
+            <Role key={e.id} exp={e} i={i} />
+          ))}
         </div>
       </div>
     </section>

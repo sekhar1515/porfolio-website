@@ -4,22 +4,18 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        display: ['"Bricolage Grotesque"', 'Inter', 'system-ui', 'sans-serif'],
-        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
-        deva: ['"Tiro Devanagari Hindi"', 'serif'],
+        sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"SF Pro Text"', 'Inter', '"Helvetica Neue"', 'Arial', 'sans-serif'],
       },
       colors: {
-        ink: '#F4F1EA',
-        muted: '#8E8C96',
-        dim: '#56545E',
-        night: '#07070B',
-        panel: '#0E0E14',
-        saffron: '#FF9F1C',
-        ember: '#FF6B2C',
-        violet: '#8B5CF6',
-        mint: '#2DD4BF',
+        ink: '#1d1d1f',
+        gray: { DEFAULT: '#86868b', soft: '#6e6e73', line: '#d2d2d7', dark: '#424245' },
+        mist: '#f5f5f7',
+        tile: '#161617',
+        blue: { DEFAULT: '#0071e3', hover: '#0077ed', sky: '#2997ff' },
+      },
+      letterSpacing: {
+        tightest: '-0.045em',
+        tighter2: '-0.03em',
       },
     },
   },
