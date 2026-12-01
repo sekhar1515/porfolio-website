@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { Chevron, CountUp, Reveal, ScrubText, easeOut } from '../lib/ui';
+import CompanyLogo from './CompanyLogo';
 
 const fadeUp = (delay) => ({
   initial: { opacity: 0, y: 24 },
@@ -55,10 +56,46 @@ export default function Hero() {
             initial={{ opacity: 0, scale: 1.06 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1.6, delay: 0.3, ease: easeOut }}
-            className="w-full max-w-[420px]"
+            className="w-full max-w-[290px] sm:max-w-[310px]"
           >
-            <motion.div style={{ scale: imgScale }} className="relative overflow-hidden rounded-[36px] aspect-[4/5] bg-[#1d1d1f] origin-top">
-              <img src={`${import.meta.env.BASE_URL}profile.png`} alt="Sekhar Reddy" className="h-full w-full object-cover object-top" draggable={false} />
+            <motion.div style={{ scale: imgScale }} className="relative origin-top">
+              <div className="relative overflow-hidden rounded-[32px] aspect-[4/5] bg-[#1d1d1f]">
+                <img src={`${import.meta.env.BASE_URL}profile.png`} alt="Sekhar Reddy" className="h-full w-full object-cover object-top" draggable={false} />
+              </div>
+
+              {/* 5+ years badge */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.6, x: -12 }}
+                animate={{ opacity: 1, scale: 1, x: 0 }}
+                transition={{ delay: 1.2, type: 'spring', stiffness: 220, damping: 18 }}
+                className="absolute -left-10 sm:-left-16 top-10"
+              >
+                <motion.div
+                  animate={{ y: [0, -6, 0] }}
+                  transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+                  className="rounded-[20px] border border-white/10 px-4 py-3 shadow-[0_20px_50px_rgba(0,0,0,0.5)]"
+                  style={{ background: 'rgba(29,29,31,0.78)', backdropFilter: 'saturate(180%) blur(20px)', WebkitBackdropFilter: 'saturate(180%) blur(20px)' }}
+                >
+                  <p className="text-[28px] font-semibold tracking-[-0.03em] leading-none text-white">5+</p>
+                  <p className="mt-1 text-[12px] text-gray leading-tight">years of<br />experience</p>
+                </motion.div>
+              </motion.div>
+
+              {/* Amazon icon on the corner */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.4, rotate: -12 }}
+                animate={{ opacity: 1, scale: 1, rotate: 0 }}
+                transition={{ delay: 1.45, type: 'spring', stiffness: 260, damping: 16 }}
+                className="absolute -right-6 -bottom-6 sm:-right-8 sm:-bottom-8"
+              >
+                <motion.div animate={{ y: [0, -5, 0] }} transition={{ duration: 4.5, delay: 0.8, repeat: Infinity, ease: 'easeInOut' }} className="flex items-center gap-3 rounded-[24px] border border-white/10 py-2.5 pl-2.5 pr-4 shadow-[0_20px_50px_rgba(0,0,0,0.5)]" style={{ background: 'rgba(29,29,31,0.78)', backdropFilter: 'saturate(180%) blur(20px)', WebkitBackdropFilter: 'saturate(180%) blur(20px)' }}>
+                  <CompanyLogo id="amazon" name="Amazon" size={44} />
+                  <div className="text-left">
+                    <p className="text-[14px] font-semibold text-white leading-tight">SDE II</p>
+                    <p className="text-[12px] text-gray leading-tight">Amazon</p>
+                  </div>
+                </motion.div>
+              </motion.div>
             </motion.div>
           </motion.div>
         </div>
@@ -70,7 +107,7 @@ export default function Hero() {
           <ScrubText
             className="font-semibold tracking-tighter2 leading-[1.12] text-white"
             style={{ fontSize: 'clamp(1.9rem, 4.4vw, 3.5rem)' }}
-            text="Five years of building backends that matter — payment tokenization at Techolution, cloud infrastructure at Oracle, retail tills at Tesco. Now, Amazon."
+            text="Five years of building backends that matter — payment tokenization at Techolution, cloud infrastructure at Oracle, retail at Tesco. Now, Amazon."
           />
           <div className="mt-24 grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12 border-t border-white/10 pt-12">
             {stats.map((s, i) => (

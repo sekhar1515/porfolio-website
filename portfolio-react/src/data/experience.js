@@ -17,17 +17,17 @@ export const experiences = [
   },
   {
     id: 'tesco',
-    company: 'Tesco (via Xebia)',
+    company: 'Tesco',
     domain: 'tesco.com',
-    role: 'Senior Consultant · Tesco Tills',
+    role: 'Senior Consultant',
     period: 'Apr 2026 – Nov 2026',
     location: 'Bengaluru, India',
     color: '#00539F',
     initials: 'TSC',
     teaser:
-      'Diagnosed and fixed production logging discrepancies and ThreadLocal context leakage in co-deployed services running on Tesco Tills.',
+      'Diagnosed and fixed production logging discrepancies and ThreadLocal context leakage in co-deployed production services at Tesco.',
     highlights: [
-      '**ThreadLocal context leakage fix:** Diagnosed a production logging discrepancy in a co-deployed Micronaut service on Tesco Tills using Splunk and application logs. Traced stale endpoint metadata to ThreadLocal leakage caused by repeated Reactor scheduler decoration in a cron pipeline — fixing logging accuracy and preventing incorrect context propagation.',
+      '**ThreadLocal context leakage fix:** Diagnosed a production logging discrepancy in a co-deployed Micronaut service at Tesco using Splunk and application logs. Traced stale endpoint metadata to ThreadLocal leakage caused by repeated Reactor scheduler decoration in a cron pipeline — fixing logging accuracy and preventing incorrect context propagation.',
     ],
     tags: ['Micronaut', 'Reactor', 'Splunk', 'Java', 'Production Debugging'],
   },
