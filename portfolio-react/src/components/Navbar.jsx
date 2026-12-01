@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { easeOut } from '../lib/ui';
+import { lockScroll, scrollToId as go } from '../lib/smoothScroll';
 
 const items = [
   { id: 'experience', label: 'Experience' },
@@ -9,11 +10,6 @@ const items = [
   { id: 'companies', label: 'Offers' },
   { id: 'contact', label: 'Contact' },
 ];
-
-function go(id) {
-  const el = document.getElementById(id);
-  if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 48, behavior: 'smooth' });
-}
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -32,7 +28,7 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : '';
+    lockScroll(open);
   }, [open]);
 
   return (

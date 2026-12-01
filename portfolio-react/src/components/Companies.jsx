@@ -6,11 +6,11 @@ import { Reveal } from '../lib/ui';
 /* Laid out like a home screen: app icons with labels, popping in one by one. */
 export default function Companies() {
   return (
-    <section id="companies" className="bg-mist text-ink py-28 sm:py-40">
+    <section id="companies" className="bg-black text-white py-28 sm:py-40">
       <div className="container-x text-center">
         <Reveal>
           <h2 className="headline">Offers from 13+ companies.</h2>
-          <p className="mx-auto mt-4 text-[21px] text-gray-soft max-w-[560px] leading-snug">Rigorous interview loops, selective teams — from global banks to Amazon.</p>
+          <p className="mx-auto mt-4 text-[21px] text-gray max-w-[560px] leading-snug">Rigorous interview loops, selective teams — from global banks to Amazon.</p>
         </Reveal>
 
         <motion.ul
@@ -28,7 +28,7 @@ export default function Companies() {
               className="flex flex-col items-center gap-2.5"
             >
               <CompanyLogo id={c.id} name={c.name} size={76} />
-              <span className="text-[13px] leading-tight text-ink/80 max-w-[96px]">{c.name}</span>
+              <span className="text-[13px] leading-tight text-white/75 max-w-[96px]">{c.name}</span>
             </motion.li>
           ))}
         </motion.ul>
