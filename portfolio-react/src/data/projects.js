@@ -4,7 +4,7 @@ export const arth = {
   tagline: 'Personal finance, built for how India actually pays.',
   description:
     'Arth collects transactions from bank SMS / e-mail alerts and statements, asks you what each payment was for, learns from your answers, and shows where your money goes — alongside a live net worth across mutual funds, stocks, EPF/PPF/NPS, gold and more.',
-  live: 'https://arth-five-amber.vercel.app',
+  live: 'https://arth-sekhar.vercel.app/login',
   repo: 'https://github.com/sekhar1515/arth',
   architecture: 'https://github.com/sekhar1515/arth/blob/main/ARCHITECTURE.md',
   features: [
