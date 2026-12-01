@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { Chevron, CountUp, Reveal, ScrubText, easeOut } from '../lib/ui';
 import CompanyLogo from './CompanyLogo';
+import { socials } from './SocialIcons';
 
 const fadeUp = (delay) => ({
   initial: { opacity: 0, y: 24 },
@@ -49,6 +50,22 @@ export default function Hero() {
               Explore Arth <Chevron />
             </a>
           </motion.div>
+          <motion.ul {...fadeUp(0.65)} className="mt-8 flex items-center justify-center gap-3">
+            {socials.map(({ label, href, Icon }) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  target={href.startsWith('http') ? '_blank' : undefined}
+                  rel="noreferrer"
+                  aria-label={label}
+                  title={label}
+                  className="group grid place-items-center w-11 h-11 rounded-full bg-[#1d1d1f] border border-white/10 text-white/70 hover:text-white hover:bg-[#2c2c2e] hover:-translate-y-0.5 transition-all duration-300"
+                >
+                  <Icon size={18} />
+                </a>
+              </li>
+            ))}
+          </motion.ul>
         </motion.div>
 
         <div className="container-x mt-16 sm:mt-20 flex justify-center">

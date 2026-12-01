@@ -1,12 +1,10 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { Inbox, Sparkles, TrendingUp, PieChart, Repeat, MessageSquare } from 'lucide-react';
 import { arth } from '../data/projects';
 import ArthMock from './ArthMock';
+import FeatureSlide from './FeatureSlide';
 import { Chevron, CountUp, Reveal, easeOut } from '../lib/ui';
 
-const icons = { Inbox, Sparkles, TrendingUp, PieChart, Repeat, MessageSquare };
-const tints = ['#ff9f0a', '#bf5af2', '#30d158', '#0a84ff', '#64d2ff', '#ff375f'];
 
 function Tile({ children, className = '', delay = 0 }) {
   return (
@@ -77,7 +75,12 @@ export default function Projects() {
         </Reveal>
 
         <div className="mt-16 grid gap-5 md:grid-cols-3">
-          <Tile className="md:col-span-2 flex flex-col justify-between min-h-[280px]">
+          <Tile className="md:col-span-3 !p-5 sm:!p-8">
+            <p className="px-2 sm:px-0 mb-6 text-[17px] font-semibold text-gray">What it does</p>
+            <FeatureSlide features={arth.features} />
+          </Tile>
+
+          <Tile className="md:col-span-2 flex flex-col justify-between min-h-[240px]" delay={0.05}>
             <p className="text-[17px] font-semibold text-gray">Built properly</p>
             <div className="mt-8 grid grid-cols-3 gap-6">
               {arth.stats.map((s) => (
@@ -92,18 +95,7 @@ export default function Projects() {
             </div>
           </Tile>
 
-          {arth.features.map((f, i) => {
-            const Icon = icons[f.icon];
-            return (
-              <Tile key={f.title} delay={(i % 3) * 0.08} className="min-h-[280px]">
-                <Icon size={36} strokeWidth={1.6} color={tints[i]} />
-                <h3 className="mt-8 text-[24px] font-semibold tracking-[-0.02em] text-white">{f.title}</h3>
-                <p className="mt-2 text-[17px] leading-[1.45] text-gray">{f.text}</p>
-              </Tile>
-            );
-          })}
-
-          <Tile className="min-h-[280px]" delay={0.16}>
+          <Tile className="min-h-[240px]" delay={0.12}>
             <p className="text-[17px] font-semibold text-gray">Stack</p>
             <p className="mt-4 text-[17px] leading-[1.6] text-white">{arth.stack.join(' · ')}</p>
             <a href={arth.architecture} target="_blank" rel="noreferrer" className="link-apple mt-6">
